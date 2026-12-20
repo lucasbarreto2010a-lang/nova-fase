@@ -1,4 +1,5 @@
-<!doctype html><html lang="pt-BR"><head>
+<!doctype html><html lang="pt-BR" data-installed><head>
+<meta name="nova-fase-version" content="1.56.1">
 <meta name="application-name" content="Nova Fase"><meta name="description" content="Seu diário de missões, projetos e habilidades.">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Nova Fase · Minha jornada</title>
 <meta name="theme-color" content="#0c0d11">
@@ -887,7 +888,7 @@ body{padding-bottom:0}
 </style>
 <style>.lotBody52{display:grid;grid-template-columns:100px minmax(0,1fr);min-height:0;background:#080b16;border-radius:12px;overflow:hidden}.lots52{display:flex;flex-direction:column;gap:7px;padding:8px;background:#100d18}.lots52 button{display:flex;flex-direction:column;justify-content:center;flex:1;min-width:0;padding:6px;border:1px solid #482638;background:#1b1322;color:#eee}.lots52 button.sel{background:#592238;border-color:#f05b75}.lots52 small{font-size:10px}.lotBody52 .orbital43{min-width:0}.lotBody52 svg{width:100%;height:100%;touch-action:none;user-select:none}.map50{background:#080b16!important}@media(max-width:760px){.lotBody52{grid-template-columns:65px minmax(0,1fr)}.lots52{padding:4px;gap:4px}.lots52 button{font-size:11px;padding:3px}.lots52 small{font-size:9px}}</style><style>
 .lotBody52{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto minmax(0,1fr)!important}.lots52{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding:5px;background:#100d18}.lots52 button{min-width:0;min-height:34px;padding:5px 2px;align-items:center;text-align:center}.lots52 button b{font-weight:800;font-size:clamp(9px,1.4vw,14px);overflow-wrap:normal;white-space:nowrap}.lots52 button small{font-size:9px;white-space:normal}.lotBody52 .orbital43{min-height:0;width:100%}@media(max-width:760px){.lots52{gap:2px;padding:3px}.lots52 button{padding:4px 0}.lots52 button b{font-size:clamp(7px,2.1vw,12px);letter-spacing:-.25px}.lots52 button small{font-size:8px}}
-</style></head>
+</style><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.webp"></head>
 <body>
 <aside id="rail"><div class="brand"><svg viewBox="0 0 40 44" fill="currentColor"><path fill-rule="evenodd" d="M20 0 39 10V33L20 44 1 33V10ZM20 4 5 12V31L20 40 35 31V12Z"/><path d="M9 29V13l4-2 14 13V11l4 2v17l-4 2-14-13v13Z"/></svg><div><small>PROJETO</small>NOVA <span class="red">FASE</span></div></div><nav id="nav" aria-label="Menu principal"></nav><div id="me"></div></aside>
 <section id="desk"><header id="top"></header><main id="main" tabindex="-1"><div class="split" id="heading"></div><div id="tabs"></div><div id="view"></div><div id="pager"></div></main></section><nav id="dock" aria-label="Menu principal"></nav>
@@ -2186,7 +2187,7 @@ function tabs(arr){tabNames=arr;$('tabs').innerHTML=arr.map((n,i)=>btn(esc(n),`s
 function topStat(k,n,l,v,c){return `<div class="stat" style="color:${c}">${sym(k,c)}<div class="stack grow"><div class="split"><span class="tag">${n}</span><small>Nv. ${l}<span class="long"> · ${v}/100</span></small></div>${bar(v,100,c)}</div></div>`}
 function shell(){
  $('main').dataset.page=page
- $('nav').innerHTML=`<div class="tag">Menu principal</div>`+homeGroups.map(g=>nav42(g)).join('')+`<div class="foot42">${resting()?btn(ic('moon')+'Em descanso','go(28)','sel'):'Nova Fase · v1.55.1'}</div>`
+ $('nav').innerHTML=`<div class="tag">Menu principal</div>`+homeGroups.map(g=>nav42(g)).join('')+`<div class="foot42">${resting()?btn(ic('moon')+'Em descanso','go(28)','sel'):'Nova Fase · v1.56.1'}</div>`
  $('me').innerHTML=btn(avatar()+`<div class="grow" style="text-align:left"><b class="cut" style="color:white">${esc(s.player.name)}</b><small>Meu perfil</small></div>`+ic('right'),'go(18)','plain')
  $('dock').innerHTML=homeGroups.map(g=>nav42(g,true)).join('')
  $('top').innerHTML=btn(avatar(),'go(18)','plain phone',false,'Perfil')+topStat('bolt','Avanço',s.level,s.xp,'var(--accent)')+topStat('spark','Habilidade',s.el,s.expl,'var(--skill)')+btn(ic('coin')+s.coins,'go(6)','wallet',false,'Moedas e loja')+btn(ic('bell'),'go(14)','square '+(s.notifications.length>(s.seen||0)?'red':''),false,'Notificações')
@@ -2554,9 +2555,10 @@ function applyTheme(){
 }
 function toggle(k,n){return `<label class="split">${n}<input type="checkbox" ${prefs()[k]?'checked':''} onchange="prefs().${k}=this.checked;save();render()"></label>`}
 function settings(){
- tabs(['Preferências','Aparência','Lembretes','Dados','Administração'])
+ tabs(['Preferências','Aparência','Lembretes','Dados','Administração','Atualizações'])
+ if(tab===5)return box(`<h3>Atualização do aplicativo</h3><p>Versão instalada: <b>v1.56.1</b></p><p>Versão publicada: <b id="nfRemoteVersion">${esc(nfRemote)}</b></p><p id="updateStatus56" role="status" aria-live="polite">${esc(nfStatus)}</p><button class="primary" id="nfUpdateButton" onclick="update56()" ${nfUpdating?'disabled':''}>${nfUpdating?'Atualizando…':'Verificar e atualizar'}</button><p>O progresso, as configurações e as fotos permanecem salvos neste aparelho.</p>`,'col')
  if(tab===4)return box(`<h3>Administração</h3><p>Edite o progresso local.</p>${action('Abrir painel de administração','admin51()')}`,'col')
- if(!tab)return box(`<h3>Seu jeito de usar</h3><label>Abrir o app em<select onchange="prefs().first=Number(this.value);save()">${startPages.map(i=>`<option value="${i}" ${prefs().first===i?'selected':''}>${i===0?'Início':nameOf(i)}</option>`).join('')}</select></label>${toggle('compact','Cartões compactos')+toggle('reduced','Reduzir animações')+toggle('sound','Som de conclusão')+toggle('treeGroupDetails','Exibir detalhes dos grupos da árvore')+btn('Editar perfil','go(18)')}`,'col')+box(`<h3>Nova Fase · v1.55.1</h3><p>No celular, use as seis abas da barra inferior. A seta ao lado do título volta ao menu da seção.</p><p>O progresso, as fotos e o diário ficam neste navegador. Exporte um backup antes de limpar os dados.</p>${btn('Gerenciar dados','switchTab(3)')}${installPrompt?btn('Instalar app','installPrompt.prompt()'):''}`,'col')
+ if(!tab)return box(`<h3>Seu jeito de usar</h3><label>Abrir o app em<select onchange="prefs().first=Number(this.value);save()">${startPages.map(i=>`<option value="${i}" ${prefs().first===i?'selected':''}>${i===0?'Início':nameOf(i)}</option>`).join('')}</select></label>${toggle('compact','Cartões compactos')+toggle('reduced','Reduzir animações')+toggle('sound','Som de conclusão')+toggle('treeGroupDetails','Exibir detalhes dos grupos da árvore')+btn('Editar perfil','go(18)')}`,'col')+box(`<h3>Nova Fase · v1.56.1</h3><p>No celular, use as seis abas da barra inferior. A seta ao lado do título volta ao menu da seção.</p><p>O progresso, as fotos e o diário ficam neste navegador. Exporte um backup antes de limpar os dados.</p>${btn('Gerenciar dados','switchTab(3)')}${installPrompt?btn('Instalar app','installPrompt.prompt()'):''}`,'col')
  if(tab===1)return box(`<h3>Temas</h3><div class="two">${themePresets.map(([n,c],i)=>btn(`<span style="color:${c}">●</span> ${n}`,`chooseTheme(${i})`)).join('')}</div>`,'col')+box(`<h3>Personalizar cores</h3><div class="two">${Object.keys(themeDefaults).map((k,i)=>`<label>${['Avanço','Habilidade','Moedas','Fundo','Painéis','Menu'][i]}<input type="color" value="${theme[k]}" oninput="setThemeColor('${k}',this.value)"></label>`).join('')}</div>${btn('Voltar ao padrão','chooseTheme(0)')}`,'col')
  if(tab===2)return box(`<h3>Lembretes diários</h3>${toggle('remind','Lembrar enquanto o app estiver aberto')}<div class="two">${field('Fazer as tarefas','start',prefs().start,'time','onchange="setTime(this)"')+field('Marcar o que fiz','end',prefs().end,'time','onchange="setTime(this)"')}</div><p>Avisos no app e, com permissão, no dispositivo. Se a aba estiver suspensa, o aviso pode chegar ao voltar.</p>${action('Ativar e testar','askReminder()')}<small>${canNotify()?'Permissão do navegador · '+({granted:'concedida',denied:'bloqueada',default:'pendente'}[Notification.permission]):'Avisos do sistema indisponíveis aqui.'}</small>`,'col')+box(`<h3>Com o app fechado</h3><p>Baixe os dois horários e importe o arquivo no calendário do aparelho. Ative os alertas no calendário. Se mudar os horários, substitua os eventos antigos.</p>${btn(ic('cal')+' Baixar lembretes (.ics)','calendarAlerts()')+btn('Abrir notificações','go(14)')}`,'col')
  return box(`<h3>Backup e restauração</h3><p>O backup inclui fotos, perfil, diário, biblioteca, sessões de foco, experiências, configurações e progresso. Guarde-o em um lugar privado. Quem tiver esse arquivo poderá ler os registros.</p>${action('Baixar backup completo','exportProgress()')}<button onclick="$('restore').click()">Restaurar backup</button><input type="file" id="restore" accept=".json,application/json" onchange="importProgress(this)">`,'col')+box(`<h3>Recomeçar</h3><p>Apaga todas as atividades, registros e fotos deste navegador. O tema será mantido. Exige confirmação em duas etapas.</p>${btn('Resetar todo o progresso','resetProgress()','red')}`,'col')
@@ -2634,9 +2636,88 @@ async function importProgress(input){
 
 let installPrompt=null
 window.addEventListener('beforeinstallprompt',e=>{installPrompt=e})
-if(location.protocol!=='file:'&&document.documentElement.hasAttribute('data-installed')){
- if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>{const offer=()=>{if(!reg.waiting||!navigator.serviceWorker.controller||document.getElementById('update52'))return;const b=document.createElement('button');b.id='update52';b.textContent='Atualização disponível · Aplicar';b.style.cssText='position:fixed;top:8px;right:8px;z-index:99999;background:#982b45;color:white;padding:12px;border-radius:10px';b.onclick=()=>{save();reg.waiting?.postMessage('applyUpdate')};document.body.append(b)};offer();reg.addEventListener('updatefound',()=>reg.installing?.addEventListener('statechange',offer));let controlled=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(controlled)location.reload();controlled=true});const check=()=>reg.update().catch(()=>{});check();document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setInterval(check,300000)}).catch(()=>{});navigator.serviceWorker.addEventListener('message',e=>{if(e.data==='tasks')go(1)})}
+const NF_VERSION='1.56.1';
+const NF_SW=navigator.serviceWorker;
+const NF_HOSTED=location.protocol!=='file:'&&window.isSecureContext&&!!NF_SW&&document.documentElement.hasAttribute('data-installed');
+let nfRegistration=null,nfUpdating=false,nfReloading=false,nfRemote='Não consultada',nfStatus='Verifique se há uma nova versão publicada.';
+function nfPaint(){
+ const el=document.getElementById('updateStatus56'),remote=document.getElementById('nfRemoteVersion'),button=document.getElementById('nfUpdateButton');
+ if(el)el.textContent=nfStatus;
+ if(remote)remote.textContent=nfRemote;
+ if(button){button.disabled=nfUpdating;button.textContent=nfUpdating?'Atualizando…':'Verificar e atualizar'}
 }
+function nfSet(s){nfStatus=s;nfPaint()}
+function nfCompare(a,b){const x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){if((x[i]||0)!==(y[i]||0))return (x[i]||0)-(y[i]||0)}return 0}
+function nfRegister(){
+ if(!NF_HOSTED)return Promise.reject(Error('O arquivo HTML avulso não recebe atualizações online. Abra o aplicativo instalado pelo endereço original.'));
+ if(!nfRegistration)nfRegistration=NF_SW.register('./sw.js',{scope:'./',updateViaCache:'none'}).catch(e=>{nfRegistration=null;throw e});
+ return nfRegistration;
+}
+function nfWorkerVersion(worker){
+ if(!worker)return Promise.resolve(null);
+ return new Promise(resolve=>{const channel=new MessageChannel();let timer=setTimeout(()=>{channel.port1.close();resolve(null)},1500);
+ channel.port1.onmessage=e=>{clearTimeout(timer);channel.port1.close();resolve(e.data?.version||null)};
+ try{worker.postMessage({type:'NF_GET_VERSION'},[channel.port2])}catch{clearTimeout(timer);channel.port1.close();resolve(null)}
+ });
+}
+async function nfFetchVersion(){
+ const url=new URL('./version.json',location.href);url.searchParams.set('_nf',Date.now()+'-'+Math.random());
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
+ try{const r=await fetch(url,{cache:'no-store',credentials:'same-origin',signal:controller.signal});
+ if(!r.ok)throw Error('Não foi possível consultar a versão publicada (HTTP '+r.status+').');
+ const d=await r.json();if(typeof d.version!=='string'||!/^\d+\.\d+\.\d+$/.test(d.version))throw Error('A versão publicada é inválida.');
+ return d.version;
+ }catch(e){if(e.name==='AbortError'||e instanceof TypeError)throw Error('Sem conexão com o servidor. Seu progresso foi mantido. Tente novamente.');if(e instanceof SyntaxError)throw Error('A versão publicada não está disponível corretamente.');throw e}finally{clearTimeout(timer)}
+}
+const nfPause=ms=>new Promise(r=>setTimeout(r,ms));
+async function nfFindWorker(reg,version){
+ const until=Date.now()+25000;
+ while(Date.now()<until){
+  if(reg.waiting&&await nfWorkerVersion(reg.waiting)===version)return {worker:reg.waiting,waiting:true};
+  if(reg.active&&await nfWorkerVersion(reg.active)===version&&reg.active.state==='activated')return {worker:reg.active,waiting:false};
+  if(!reg.installing&&!reg.waiting&&Date.now()>until-21000)break;
+  await nfPause(250);
+ }
+ throw Error('A versão foi localizada, mas os arquivos ainda não estão prontos. Aguarde a publicação e tente novamente.');
+}
+function nfReload(){if(nfReloading)return;nfReloading=true;location.reload()}
+async function update56(){
+ if(nfUpdating)return;
+ nfUpdating=true;nfPaint();
+ try{
+  if(!NF_HOSTED)throw Error('O HTML avulso funciona localmente, mas não recebe atualizações online. Use o app instalado pelo endereço original.');
+  nfSet('Consultando a versão publicada…');
+  const remote=await nfFetchVersion();nfRemote='v'+remote;nfPaint();
+  if(nfCompare(remote,NF_VERSION)<0){nfSet('O servidor está com uma versão anterior. Nada foi alterado.');return}
+  const reg=await nfRegister();
+  if(remote===NF_VERSION&&await nfWorkerVersion(NF_SW.controller)===remote){nfSet('Você já está na versão mais recente.');return}
+  nfSet('Baixando e verificando os arquivos da versão v'+remote+'…');
+  if(reg.active||reg.waiting||!reg.installing)await reg.update();
+  const candidate=await nfFindWorker(reg,remote);
+  // Todos os dados do app permanecem no mesmo armazenamento e origem.
+  save();
+  nfSet('Aplicando a atualização. Seu progresso será mantido…');
+  if(candidate.waiting)candidate.worker.postMessage({type:'NF_APPLY_UPDATE',version:remote});
+  const until=Date.now()+25000;
+  while(Date.now()<until){
+   if(await nfWorkerVersion(NF_SW.controller)===remote){
+    if(remote!==NF_VERSION){nfReload();return}
+    nfSet('Versão v'+remote+' instalada e pronta para uso offline.');return
+   }
+   await nfPause(250)
+  }
+  throw Error('A ativação ainda não terminou. Tente novamente em instantes.');
+ }catch(e){nfSet(e?.message||'Não foi possível atualizar. Seu progresso foi mantido.')}
+ finally{nfUpdating=false;nfPaint()}
+}
+if(NF_HOSTED){
+ NF_SW.addEventListener('controllerchange',async()=>{
+  const version=await nfWorkerVersion(NF_SW.controller);
+  if(version&&version!==NF_VERSION&&nfCompare(version,NF_VERSION)>0)nfReload();
+ });
+ nfRegister().catch(()=>{});
+}
+
 applyTheme();go(location.hash==='#missoes'?1:(startPages.includes(prefs().first)?prefs().first:0),0,false);if(storageTemporary)toast('Modo de prévia: progresso temporário. Baixe e abra no navegador para salvar.')
 document.fonts.ready.then(measure)
 function refreshTime(){
