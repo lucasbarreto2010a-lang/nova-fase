@@ -1,4 +1,4 @@
-const VERSION='1.57.7';
+const VERSION='1.58.0';
 const SCOPE=new URL(self.registration.scope);
 const PREFIX='nova-fase-pwa:'+SCOPE.pathname+':';
 const CACHE=PREFIX+VERSION;
